@@ -1,0 +1,73 @@
+﻿ELSEBASBRO NETWORK 1.0   /   ALCANCE DE LAS PRUEBAS
+
+Compilación
+Se compiló el ejecutable con las referencias oficiales de .NET Framework 4.8. Se comprobó el encabezado PE32+ de interfaz gráfica x64, la carga de metadatos de la aplicación y el punto de entrada. El ejecutable de distribución no incluye las clases de prueba. No está firmado con un certificado de editor.
+
+Ensayos de transporte
+Se realizaron 46 comprobaciones en Linux con Mono 6.12 y certificados desechables. Se usó el mismo código de transporte TLS 1.2, selección, verificación, recepción, publicaciones y permisos de aplicación. El modo de prueba emplea direcciones de bucle local, consulta de espacio libre para Linux y preferencias temporales sin DPAPI. El transporte es un protocolo binario de la app sobre TLS y no un servidor web.
+
+Se crearon 20 instancias independientes del motor dentro de un proceso. El ensayo de concurrencia lanzó 19 envíos al principal, cada uno con tres archivos, hasta cuatro recepciones activas a la vez. Se verificó el contenido binario de los 19 remitentes y la llegada de los archivos vacíos. Para esa prueba se prepararon previamente los vínculos. El flujo de vinculación se comprobó por separado con dos instancias.
+
+En el registro, «OK Interrumpida» indica que la prueba esperaba una negativa, un límite o una interrupción y la comprobó. Las velocidades corresponden al entorno de pruebas y no predicen el rendimiento de una red real.
+
+Interfaz
+Se dibujaron las nueve secciones a 1140 × 780 y 930 × 575 y se comprobaron los límites de sus controles. Se verificó el ciclo de apertura y cierre de la ventana bajo Mono con pantalla virtual. Las vistas del ZIP se generaron con datos ilustrativos.
+
+Validación pendiente
+La prueba anterior no ejecuta la instalación en 20 PC físicos. Quedan por validar en Windows la generación y protección de la identidad mediante CNG y DPAPI, el perfil real, la detección por difusión UDP, las reglas de entrada y UAC, el selector nativo, las marcas NTFS de los archivos recibidos, el inicio con Windows, la bandeja, SMB, las unidades de red y la visualización de eventos. No se realizó una auditoría externa de seguridad. Utiliza una red privada controlada y la prueba piloto de LEEME.txt antes de distribuirlo.
+
+Recompilación
+En Windows, usa fuente\Compilar.cmd con .NET Framework 4.8 instalado. Para repetir los ensayos locales en Linux, consulta fuente/tests/ensayo-linux.sh. Las claves de prueba se crean de nuevo en cada ejecución y no viajan en el ZIP.
+
+REGISTRO DEL ENSAYO DE TRANSPORTE
+
+OK  ruta bloqueada ../bad
+OK  ruta bloqueada /etc
+OK  ruta bloqueada a\b
+OK  ruta bloqueada C:/Windows
+OK  ruta bloqueada file.txt:evil
+OK  ruta bloqueada NUL.txt
+OK  ruta bloqueada A/COM1.log
+OK  ruta bloqueada a/.
+OK  ruta bloqueada aux.test
+OK  ruta bloqueada folder/a.lnk
+OK  ruta bloqueada x[U+202E]txt.exe
+OK  ruta bloqueada a//b
+OK  ruta bloqueada abc. 
+OK  identidad TLS
+OK  código incorrecto
+OK  aprobación de vínculo en ambos extremos
+4 conexiones TLS · media 8.8 ms · rango 6–11 ms
+Subida   24.9 MB/s
+Descarga   34.2 MB/s
+OK  Interrumpida  guía número 1.txt  Solicitud rechazada o vencida.
+OK  rechazo sin escribir el archivo
+OK  Completada  guía número 1.txt  
+OK  recepción manual e integridad
+OK  Completada  guía número 1.txt  
+OK  automática y conservar ambos
+OK  Con omisiones · 1  guía número 1.txt  
+OK  duplicado omitido
+OK  papelera
+OK  restauración
+OK  Interrumpida  programa.exe  Solicitud rechazada o vencida.
+OK  catálogo autorizado
+OK  Completada  material/guía número 1.txt  
+OK  caducidad
+OK  Interrumpida  Guías  Publicación vencida o sin permiso.
+OK  20 instancias · 19 envíos concurrentes con 3 archivos cada uno · límite entrante 4
+OK  19 archivos vacíos
+OK  En pausa  largo.bin  En pausa
+OK  se conserva la parte incompleta
+OK  Completada  largo.bin  
+OK  reanudación íntegra
+OK  Completada  largo.bin  
+OK  reintento de lote sin duplicar el archivo ya confirmado
+OK  Interrumpida  largo.bin  Archivo inválido o mayor que el límite de 1 MB.
+OK  Interrumpida  guía número 1.txt  Solicitud rechazada o vencida.
+OK  Interrumpida  guía número 1.txt  Este equipo ha desactivado la recepción para tu vínculo.
+OK  papelera no mueve archivos sustituidos fuera de la app
+OK  persistencia de vínculos
+OK  clave incorrecta
+OK  revocación
+PRUEBAS COMPLETAS

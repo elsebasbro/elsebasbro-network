@@ -1,0 +1,89 @@
+﻿ELSEBASBRO NETWORK 1.0   /   GUÍA DE USO
+Windows 10 y 11 x64 con .NET Framework 4.8 o posterior de la rama 4.x
+Edición piloto. Red local privada. Empieza con dos PC y documentos de prueba.
+
+1   Puesta en marcha
+
+Copia solamente Elsebasbro-Network-1.0-Windows-x64.exe en una carpeta local estable de cada PC. Usa el mismo archivo en todos. No requiere instalar la app. El ejecutable carece de firma digital de editor. Si Windows o una política lo bloquea, consulta al administrador. Deja las protecciones activas.
+
+Abre la app con tu usuario habitual. En el PC que guardará las entregas elige Equipo principal, escribe un nombre reconocible y selecciona Manual o Automática. Usa Usuario en los demás PC. Independiente sirve para envíos directos entre iguales. Todos pueden compartir de forma voluntaria. Son perfiles de uso local, no conceden privilegios para administrar los demás PC.
+
+Elige la IPv4 del adaptador Wi-Fi o Ethernet conectado a la red de confianza. Si el perfil es público, comprueba la red y sus propiedades en Windows. La app no cambia ese perfil automáticamente. En una red de dominio se aplican las políticas de la institución.
+
+La app ofrece agregar reglas de entrada para este ejecutable en el perfil privado y la subred local. Windows puede pedir permisos administrativos. TCP 47731 transporta los datos y UDP 47732 los anuncios. Cambiar de ubicación el ejecutable puede exigir actualizar las reglas. No se necesita Internet ni abrir puertos en el router.
+
+2   Vincular los equipos
+
+En el principal entra en Dispositivos y pulsa Crear código. El código dura 5 minutos, es de un solo uso y admite hasta 6 intentos. Comparte el código solo con la persona que estás vinculando.
+
+En el otro PC selecciona el principal en Dispositivos y pulsa Vincular. Si no aparece, usa Vincular por IP con la IPv4 que muestra el principal. Comprueba que la huella mostrada corresponde al principal antes de escribir el código. La app del usuario mostrará su propia huella durante la espera.
+
+En el principal abre Recibir, pulsa Revisar, compara la huella con la pantalla del solicitante y acepta únicamente si coincide. Repite con un código nuevo por equipo. Una huella distinta requiere detenerse y verificar quién está solicitando acceso.
+
+Un anuncio solo indica presencia. Dispositivos → Opciones → Probar conexión verifica el vínculo. Si cambia la IP y no hay anuncios, usa Vincular por IP con la dirección nueva. Si se ha restablecido la identidad, quita el vínculo obsoleto en ambos extremos antes de volver a vincular.
+
+3   Elegir qué compartir
+
+Enviar una copia
+En Compartir elige los archivos o una carpeta mediante el selector de Windows. También puedes arrastrarlos a la ventana. Marca uno o más equipos. Pulsa Revisar envío y comprueba rutas y destinatarios antes de enviar. El receptor no puede navegar por tu disco. Un envío no transfiere la propiedad ni elimina tu original.
+
+Publicar para descargar
+Selecciona el contenido y los equipos y pulsa Publicar. Elige una duración de una hora, 24 horas, siete días, una fecha propia o sin vencimiento. Una carpeta publicada incluye sus nuevos archivos visibles. Si quieres fijar el contenido exacto, envía una copia. Las publicaciones son de solo lectura y se descargan completas desde Dispositivos → Ver archivos. El publicador debe tener la aplicación activa. En Compartir → Mis publicaciones cambia los permisos o retira la publicación. Retirarla no borra las copias ya descargadas.
+
+Carpetas del Explorador
+Usa Carpetas SMB para una carpeta que deba estar accesible desde Windows aunque cierres la app. Esta función usa cuentas de Windows y tiene permisos independientes. Consulta el apartado 6.
+
+4   Recibir y supervisar
+
+Escoge una carpeta local NTFS para las entregas desde Recibir → Cambiar destino. La ubicación inicial es %USERPROFILE%\Elsebasbro\Recibidos. Se asigna una carpeta por remitente con una parte de su huella para distinguir equipos del mismo nombre. En Configuración puedes añadir la fecha.
+
+Manual solicita confirmación por lote. En Recibir → Revisar puedes leer los nombres y tamaños antes de aceptar o rechazar. La solicitud normal vence a los cuatro minutos. Una descarga que tú mismo solicitas ya lleva tu autorización.
+
+Automática acepta envíos de equipos vinculados. Determinadas extensiones ejecutables, scripts y documentos con macros siguen requiriendo revisión. Esta comprobación no sustituye al antivirus. Nunca abras un archivo sospechoso. Los archivos recibidos no se ejecutan. La app intenta marcarlos como procedentes de otra zona de seguridad.
+
+En Dispositivos → Opciones puedes exigir aprobación a una persona, bloquear entregas o eliminar su vínculo. Bloquear entregas no retira el acceso a una publicación. Para quitar ambos accesos usa Desvincular. Los permisos SMB se administran por separado.
+
+Monitoreo muestra la actividad que pasa por este PC. El principal ve sus entregas entrantes, sus envíos y sus publicaciones. No se inspeccionan los archivos privados ni el tráfico entre otros equipos. Los estados y las velocidades corresponden a la sesión actual. Historial conserva los últimos 600 eventos. Exportar entregas genera un TXT tabulado con datos de las recepciones registradas.
+
+5   Envíos interrumpidos y límites
+
+Empieza con cuatro transferencias activas por sentido. Los demás envíos pueden quedar en cola. Ajusta el límite de 1 a 20 en Configuración según el disco y la red. El máximo inicial es de 4.096 MB por archivo, configurable hasta 102.400 MB. Cada lote admite 2.000 archivos visibles y conserva la estructura de carpetas. Los directorios vacíos no se reproducen. Algunos nombres, extensiones de acceso directo, enlaces, archivos ocultos o del sistema y rutas largas pueden omitirse o bloquear el lote. Evita ubicaciones de sistema, rutas de red, carpetas sincronizadas con enlaces y la propia bandeja de recibidos.
+
+En Monitoreo → Detener puedes pausar o cancelar. El equipo iniciador usa Reintentar para continuar. Durante una pausa, el otro extremo puede indicar Interrumpida. Se conservan partes ocultas .ebn-*.part en la carpeta del remitente. Tras cerrar la aplicación, vuelve a elegir el mismo archivo y destino para aprovechar una parte coincidente. Un nuevo envío se considera un lote diferente. Los archivos completos se validan por SHA-256 antes de publicar la copia recibida. La app reserva un margen de 32 MB y comprueba espacio para el lote antes de recibir.
+
+En Configuración puedes conservar ambos archivos, omitir, comparar contenido, preguntar o reemplazar con permiso. La opción de reemplazo exige aprobación y una entrega previa registrada. Un archivo externo o modificado está protegido frente al reemplazo automático. Si se omiten archivos, consulta el historial.
+
+La papelera solo se aplica a entregas movidas desde la app. Se puede recuperar desde Recibir durante el plazo elegido de 7, 15 o 30 días. La limpieza de elementos vencidos se realiza al iniciar. No cubre eliminaciones del Explorador o de SMB. Mantén copias de seguridad independientes.
+
+6   Carpetas compartidas de Windows
+
+En el PC que guarda los documentos entra en Carpetas SMB → Compartir carpeta. Elige la carpeta y una cuenta concreta que exista en ese PC o en su dominio, por ejemplo PC-PRINCIPAL\Laura. Utiliza credenciales que reconozca el servidor. La contraseña se introduce en Windows cuando corresponde.
+
+Carpeta existente. Lectura permite consultar y Cambio puede permitir editar y eliminar. La app no altera las ACL NTFS de carpetas existentes. Si Windows deniega el acceso, verifica ambas capas en Permisos y en Propiedades → Seguridad. No se conceden permisos generales de invitado.
+
+Subcarpeta privada nueva. Crea un espacio separado en NTFS para otra cuenta. El creador, SYSTEM y administradores locales conservan control completo. El destinatario puede recibir Lectura, Colaborador o Cambio. Colaborador concede lectura y escritura sin añadir permiso de borrado. Algunas aplicaciones requieren borrar o renombrar durante el guardado. Otros permisos, como pertenecer a Administradores, pueden ampliar los derechos efectivos.
+
+El recurso SMB solicita cifrado y requiere un cliente compatible. Para conectarlo desde otro PC usa Carpetas SMB → Conectar unidad e indica la ruta que mostró el principal, por ejemplo \\PC-PRINCIPAL\Documentos. Selecciona una letra libre. Windows administra las credenciales y la reconexión. Comprueba el acceso con la cuenta destinataria antes de cargar información sensible.
+
+Si hace falta, Firewall SMB permite autorizar la entrada TCP 445 en el perfil privado desde la subred local. La regla afecta al servicio SMB y a todos sus recursos en el PC. Úsala solo si necesitas SMB. Las entregas directas no requieren esa regla. No expongas el servicio a Internet.
+
+En Monitoreo se ofrecen instantáneas de sesiones y archivos SMB, y de hasta 500 eventos recientes si ya se registran en Windows. Pueden requerir elevación, Windows PowerShell 5.1 y los componentes de administración. La app no habilita auditoría general ni atribuye cada cambio a una persona sin evidencia.
+
+7   Diagnóstico y retirada
+
+Si un PC no aparece, confirma que ambas apps tienen la red activa, están en la misma subred y no están conectadas a una red de invitados con aislamiento. Prueba la dirección IP. No es necesario que todos tengan Internet. La app detecta sus propios anuncios. Abrir red muestra los demás recursos que Windows reconoce.
+
+Diagnóstico comprueba el destino, espacio, servicios, perfil, reglas propias y, al elegir un par, la conexión autenticada y la disponibilidad de SMB. La prueba de velocidad intercambia 4 MB en cada sentido y mide cuatro conexiones TLS. Las pruebas no cambian las políticas de seguridad. Reparar SMB ofrece intentar iniciar los servicios detenidos, previa autorización. No cambia servicios deshabilitados ni políticas de dominio.
+
+Para dejar de usar la aplicación, retira las publicaciones, desconecta las unidades creadas, retira los recursos SMB y elimina sus reglas de firewall desde la app. Retirar un recurso no borra la carpeta ni sus permisos locales. Desactiva Inicio con Windows y Seguir en segundo plano, desconecta la red y cierra el programa. Configuración y vínculos se guardan para el usuario actual en %LOCALAPPDATA%\ElsebasbroNetwork, protegidos con DPAPI. No copies esta carpeta a otros PC. El único archivo que se distribuye es el ejecutable.
+
+8   Prueba piloto antes de usar los 20 equipos
+
+[ ] Vincula dos PC y prueba aceptar y rechazar un documento pequeño.
+[ ] Activa Automática, repite la entrega y verifica la carpeta del remitente.
+[ ] Publica una carpeta de prueba y verifica que un PC sin autorizar no pueda descargarla.
+[ ] Prueba pausar y reintentar un archivo grande. Confirma el contenido final.
+[ ] Si usarás SMB, comprueba desde el segundo PC la lectura, edición y borrado que correspondan.
+[ ] Exporta el informe. Añade los demás equipos por grupos y ajusta la concurrencia.
+
+El archivo PRUEBAS.txt identifica los ensayos realizados y los que requieren Windows físico. Las imágenes de Vistas usan equipos y actividad de ejemplo. El programa real comienza sin vinculaciones ni documentos de ejemplo.
